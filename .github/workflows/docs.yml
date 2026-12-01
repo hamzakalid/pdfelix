@@ -24,7 +24,7 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Copy changelog into the site
         run: cp CHANGELOG.md docs/changelog.md
       - uses: actions/configure-pages@v5
