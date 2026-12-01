@@ -1,6 +1,6 @@
 {
   "name": "@hamzakhaled/pdfelix",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "HTML to PDF for Node.js. Convert HTML strings, URLs, files and templates to PDF with headless Chrome (Puppeteer): headers, footers, page numbers, watermarks, metadata, merging, batch rendering, a CLI and TypeScript types.",
   "keywords": [
     "pdf",
