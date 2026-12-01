@@ -10,6 +10,7 @@
   - [API](api.md)
   - [CLI](cli.md)
   - [Errors & events](errors-events.md)
+  - [Docs for AI tools (llms.txt)](llms.txt ':ignore')
 - **Going further**
   - [Recipes](recipes.md)
   - [Performance](performance.md)

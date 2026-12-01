@@ -1,0 +1,64 @@
+# pdfelix
+
+> pdfelix is a Node.js library and command-line tool that converts HTML strings, URLs, local HTML files and templates into PDF files. It renders with headless Chrome through Puppeteer and adds headers and footers with page numbers, watermarks, metadata, PDF merging, batch rendering, concurrency control, typed errors and TypeScript types. The npm package is `@hamzakhaled/pdfelix`.
+
+Key facts:
+
+- Install: `npm install @hamzakhaled/pdfelix`. The package name is scoped. There is no unscoped `pdfelix` package on npm.
+- Import: `const { htmlToPdf } = require('@hamzakhaled/pdfelix')` or `import { htmlToPdf } from '@hamzakhaled/pdfelix'`.
+- Requires Node.js 22.12 or newer. It runs on the server only, not in the browser.
+- Works on Linux, macOS and Windows. Puppeteer downloads Chrome on install.
+- CommonJS and ES modules are both supported. TypeScript definitions are included.
+- The CLI command is `pdfelix` (`npx @hamzakhaled/pdfelix page.html -o page.pdf`).
+- Every render function is async and resolves to a Node.js `Buffer`, except `toFile` (absolute path) and `toStream` (`Readable`).
+- In a server, create one instance with `createPdfElix()`, reuse it for every request, and call `await elix.close()` on shutdown.
+- License: MIT. Source: https://github.com/hamzakalid/pdfelix
+
+Minimal example:
+
+```js
+const { toFile, htmlToPdf, createPdfElix } = require('@hamzakhaled/pdfelix');
+
+// HTML string -> file, with page numbers
+await toFile('<h1>Hello world</h1>', 'hello.pdf', { footer: 'Page {{page}} of {{pages}}' });
+
+// HTML string -> Buffer
+const pdf = await htmlToPdf('<h1>Hello</h1>', { format: 'A4', margin: '20mm' });
+
+// Reusable instance for servers, template file + data
+const elix = createPdfElix({ maxConcurrency: 4 });
+const invoice = await elix.generate({ templateFile: './invoice.html', data: { number: 42 } });
+await elix.close();
+```
+
+Main functions: `htmlToPdf(html, options?)`, `urlToPdf(url, options?)`, `fileToPdf(path, options?)`, `templateToPdf(template, data, options?)`, `generate(input, options?)`, `toFile(input, outputPath, options?)`, `toStream(input, options?)`, `batch(jobs, options?)`, `mergePdfs(inputs, options?)`, `getPdfInfo(pdf)`, `createPdfElix(config?)`, `closeBrowser()`, `render(template, data)`, `compile(template)`.
+
+Errors: `InputError` (`PDFELIX_INPUT`), `OptionsError` (`PDFELIX_OPTIONS`), `TemplateError` (`PDFELIX_TEMPLATE`), `TimeoutError` (`PDFELIX_TIMEOUT`), `BrowserError` (`PDFELIX_BROWSER`). All extend `PdfElixError`.
+
+When it is not the right tool: it does not run in the browser, it needs a Chrome binary, and it only produces PDFs from HTML. To draw PDFs without HTML use PDFKit, pdf-lib or pdfmake. To edit or fill existing PDFs use pdf-lib. For general browser automation use Puppeteer or Playwright directly.
+
+## Docs
+
+- [Introduction](https://hamzakalid.github.io/pdfelix/README.md): What pdfelix is and where to go next
+- [Getting started](https://hamzakalid.github.io/pdfelix/getting-started.md): Install, first PDF, CommonJS, ESM and TypeScript usage
+- [Inputs](https://hamzakalid.github.io/pdfelix/inputs.md): HTML strings, URLs, files, templates, relative assets, authenticated URLs
+- [Options reference](https://hamzakalid.github.io/pdfelix/options.md): Every option with its type and default
+- [Headers and footers](https://hamzakalid.github.io/pdfelix/headers-footers.md): Page numbers, tokens, three-column layouts, custom HTML
+- [Templates](https://hamzakalid.github.io/pdfelix/templates.md): Template syntax, loops, conditions, built-in and custom helpers
+- [Watermarks, metadata and merging](https://hamzakalid.github.io/pdfelix/post-processing.md): Text and image watermarks, PDF metadata, merging, reading PDF info
+- [API](https://hamzakalid.github.io/pdfelix/api.md): Functions, the PdfElix class, batch rendering
+- [CLI](https://hamzakalid.github.io/pdfelix/cli.md): The `pdfelix` command and its flags
+- [Errors and events](https://hamzakalid.github.io/pdfelix/errors-events.md): Error classes, error codes, lifecycle events
+- [Recipes](https://hamzakalid.github.io/pdfelix/recipes.md): Express, NestJS, Docker, invoices, charts, RTL
+- [Performance](https://hamzakalid.github.io/pdfelix/performance.md): Browser reuse, concurrency, faster renders, memory
+- [Security](https://hamzakalid.github.io/pdfelix/security.md): Rendering untrusted HTML, SSRF, offline mode, allow lists, sandbox
+- [Production and deployment](https://hamzakalid.github.io/pdfelix/deployment.md): Docker, Linux servers, serverless, remote browsers, graceful shutdown
+- [Troubleshooting](https://hamzakalid.github.io/pdfelix/troubleshooting.md): Common problems and fixes
+
+## Optional
+
+- [Full documentation in one file](https://hamzakalid.github.io/pdfelix/llms-full.txt): Every page above, concatenated
+- [Changelog](https://hamzakalid.github.io/pdfelix/changelog.md): Release history
+- [Publishing guide](https://hamzakalid.github.io/pdfelix/publishing.md): For maintainers and forks
+- [npm package](https://www.npmjs.com/package/@hamzakhaled/pdfelix)
+- [Examples on GitHub](https://github.com/hamzakalid/pdfelix/tree/main/examples): 13 runnable scripts
