@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Invoice {{ invoice.number }}</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color: #0f172a; font-size: 13px; margin: 0; }
+    .top { display: flex; justify-content: space-between; align-items: flex-start; }
+    .badge { display: inline-block; padding: 4px 10px; border-radius: 999px; font-size: 11px; font-weight: 600; }
+    .paid { background: #dcfce7; color: #166534; }
+    .due  { background: #fef3c7; color: #92400e; }
+    h1 { font-size: 28px; margin: 0 0 4px; letter-spacing: -0.5px; }
+    .muted { color: #64748b; }
+    .parties { display: flex; gap: 40px; margin: 32px 0; }
+    .parties div { flex: 1; }
+    .label { text-transform: uppercase; font-size: 10px; letter-spacing: 1px; color: #64748b; margin-bottom: 4px; }
+    table { width: 100%; border-collapse: collapse; }
+    thead th { text-align: left; font-size: 11px; text-transform: uppercase; letter-spacing: .5px; color: #475569; border-bottom: 2px solid #0f172a; padding: 8px 6px; }
+    tbody td { padding: 10px 6px; border-bottom: 1px solid #e2e8f0; }
+    tbody tr { page-break-inside: avoid; }
+    .num { text-align: right; font-variant-numeric: tabular-nums; }
+    .totals { margin-left: auto; width: 280px; margin-top: 16px; }
+    .totals div { display: flex; justify-content: space-between; padding: 6px 0; }
+    .totals .grand { border-top: 2px solid #0f172a; font-weight: 700; font-size: 16px; margin-top: 4px; padding-top: 10px; }
+    .notes { margin-top: 40px; padding: 14px; background: #f8fafc; border-radius: 8px; }
+  </style>
+</head>
+<body>
+  <div class="top">
+    <div>
+      <img src="assets/logo.svg" height="40" alt="">
+      <p class="muted">{{ company.address }}<br>{{ company.email }}</p>
+    </div>
+    <div style="text-align:right">
+      <h1>Invoice</h1>
+      <div class="muted">#{{ invoice.number }}</div>
+      <div class="muted">Issued {{ date invoice.issued "en-GB" }} · Due {{ date invoice.due "en-GB" }}</div>
+      <p>{{#if invoice.paid}}<span class="badge paid">PAID</span>{{else}}<span class="badge due">DUE</span>{{/if}}</p>
+    </div>
+  </div>
+
+  <div class="parties">
+    <div><div class="label">From</div><strong>{{ company.name }}</strong><br>{{ company.vat }}</div>
+    <div><div class="label">Bill to</div><strong>{{ customer.name }}</strong><br>{{ customer.address }}</div>
+  </div>
+
+  <table>
+    <thead><tr><th>#</th><th>Description</th><th class="num">Qty</th><th class="num">Unit price</th><th class="num">Amount</th></tr></thead>
+    <tbody>
+      {{#each items}}
+      <tr>
+        <td>{{ @number }}</td>
+        <td>{{ description }}{{#if note}}<br><small class="muted">{{ note }}</small>{{/if}}</td>
+        <td class="num">{{ qty }}</td>
+        <td class="num">{{ currency price ../invoice.currency }}</td>
+        <td class="num">{{ currency amount ../invoice.currency }}</td>
+      </tr>
+      {{else}}
+      <tr><td colspan="5">No items</td></tr>
+      {{/each}}
+    </tbody>
+  </table>
+
+  <div class="totals">
+    <div><span>Subtotal</span><span>{{ currency subtotal invoice.currency }}</span></div>
+    <div><span>VAT ({{ invoice.vatRate }}%)</span><span>{{ currency vat invoice.currency }}</span></div>
+    <div class="grand"><span>Total</span><span>{{ currency total invoice.currency }}</span></div>
+  </div>
+
+  {{#if notes}}<div class="notes"><div class="label">Notes</div>{{{ notes }}}</div>{{/if}}
+</body>
+</html>

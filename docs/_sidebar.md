@@ -1,0 +1,21 @@
+- **Guide**
+  - [Introduction](/)
+  - [Getting started](getting-started.md)
+  - [Inputs](inputs.md)
+  - [Options reference](options.md)
+  - [Headers & footers](headers-footers.md)
+  - [Templates](templates.md)
+  - [Watermarks, metadata & merging](post-processing.md)
+- **Reference**
+  - [API](api.md)
+  - [CLI](cli.md)
+  - [Errors & events](errors-events.md)
+- **Going further**
+  - [Recipes](recipes.md)
+  - [Performance](performance.md)
+  - [Security](security.md)
+  - [Production & deployment](deployment.md)
+  - [Troubleshooting](troubleshooting.md)
+- **Maintainers**
+  - [Publishing to npm & GitHub](publishing.md)
+  - [Changelog](changelog.md)
