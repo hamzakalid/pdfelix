@@ -46,7 +46,7 @@ jobs:
 
       - name: Upload example PDFs
         if: matrix.os == 'ubuntu-latest' && matrix.node == 24
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: example-pdfs
           path: examples/output/**/*.pdf
