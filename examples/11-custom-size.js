@@ -2,7 +2,7 @@
  * 11 - Custom paper sizes: 80mm thermal receipt, business card, and CSS @page.
  * Run: node examples/11-custom-size.js
  */
-const { createPdfElix } = require('pdfelix');
+const { createPdfElix } = require('@hamzakhaled/pdfelix');
 const path = require('path');
 
 (async () => {

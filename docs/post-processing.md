@@ -56,7 +56,7 @@ When `metadata` is given without `title`, the HTML `<title>` is used (turn this 
 ## Merging
 
 ```js
-const { mergePdfs } = require('pdfelix');
+const { mergePdfs } = require('@hamzakhaled/pdfelix');
 
 const cover = await elix.generate(coverHtml, { margin: 0 });
 const body = await elix.generate(bodyHtml, { footer: 'Page {{page}}' });
@@ -71,7 +71,7 @@ Inputs can be Buffers, Uint8Arrays or file paths. Also available as `elix.merge(
 ## Reading PDF info
 
 ```js
-const { getPdfInfo } = require('pdfelix');
+const { getPdfInfo } = require('@hamzakhaled/pdfelix');
 const info = await getPdfInfo(pdfBufferOrPath);
 // { pages: 3, title, author, subject, keywords, creator, producer,
 //   creationDate, modificationDate, pageSize: { width: 595.92, height: 841.92 }, bytes }

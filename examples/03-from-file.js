@@ -2,7 +2,7 @@
  * 03 - Render a local .html file. Relative CSS / images next to it just work.
  * Run: node examples/03-from-file.js
  */
-const { fileToPdf, toFile } = require('pdfelix');
+const { fileToPdf, toFile } = require('@hamzakhaled/pdfelix');
 const path = require('path');
 
 (async () => {

@@ -2,7 +2,7 @@
  * 07 - Merge several PDFs (buffers or files) into one, and read PDF info.
  * Run: node examples/07-merge.js
  */
-const { createPdfElix, mergePdfs, getPdfInfo } = require('pdfelix');
+const { createPdfElix, mergePdfs, getPdfInfo } = require('@hamzakhaled/pdfelix');
 const fs = require('fs');
 const path = require('path');
 

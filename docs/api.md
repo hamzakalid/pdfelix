@@ -1,8 +1,8 @@
 # API
 
 ```js
-const pdfelix = require('pdfelix');          // CommonJS
-import pdfelix, { htmlToPdf } from 'pdfelix'; // ESM / TypeScript
+const pdfelix = require('@hamzakhaled/pdfelix');          // CommonJS
+import pdfelix, { htmlToPdf } from '@hamzakhaled/pdfelix'; // ESM / TypeScript
 ```
 
 ## One-line helpers
@@ -51,7 +51,7 @@ Closes the shared browser right away (optional).
 Creates an independent engine with its own browser. **Use one per process** in servers.
 
 ```js
-const { createPdfElix } = require('pdfelix');
+const { createPdfElix } = require('@hamzakhaled/pdfelix');
 const elix = createPdfElix({ maxConcurrency: 4, defaults: { format: 'A4' } });
 ```
 

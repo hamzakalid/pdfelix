@@ -2,7 +2,7 @@
  * 05 - Data-driven documents with the built-in template engine.
  * Run: node examples/05-invoice-template.js
  */
-const { createPdfElix } = require('pdfelix');
+const { createPdfElix } = require('@hamzakhaled/pdfelix');
 const path = require('path');
 
 const items = [

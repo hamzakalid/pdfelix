@@ -5,7 +5,7 @@
  * Tip: on Linux servers install Arabic fonts (e.g. `apt-get install fonts-noto-core fonts-kacst`)
  * or load a web font such as "Noto Naskh Arabic" / "Cairo" / "Tajawal" in your HTML.
  */
-const { toFile } = require('pdfelix');
+const { toFile } = require('@hamzakhaled/pdfelix');
 const path = require('path');
 
 const html = `

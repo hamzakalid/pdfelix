@@ -2,7 +2,7 @@
  * 01 - The simplest possible usage: HTML string -> PDF file.
  * Run: node examples/01-basic.js
  */
-const { htmlToPdf, toFile } = require('pdfelix');
+const { htmlToPdf, toFile } = require('@hamzakhaled/pdfelix');
 const fs = require('fs');
 const path = require('path');
 

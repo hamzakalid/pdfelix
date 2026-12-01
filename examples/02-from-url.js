@@ -2,7 +2,7 @@
  * 02 - Render a live web page.
  * Run: node examples/02-from-url.js https://example.com
  */
-const { urlToPdf } = require('pdfelix');
+const { urlToPdf } = require('@hamzakhaled/pdfelix');
 const fs = require('fs');
 const path = require('path');
 

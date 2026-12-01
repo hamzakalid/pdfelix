@@ -67,4 +67,4 @@ jobs:
       - name: Load CJS and ESM entry points
         run: |
           node -e "const p=require('./'); if(typeof p.htmlToPdf!=='function') process.exit(1)"
-          node --input-type=module -e "import { htmlToPdf } from 'pdfelix'; if (typeof htmlToPdf !== 'function') process.exit(1)"
+          node --input-type=module -e "import { htmlToPdf } from '@hamzakhaled/pdfelix'; if (typeof htmlToPdf !== 'function') process.exit(1)"

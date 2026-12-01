@@ -2,7 +2,7 @@
  * 08 - Generate many PDFs in parallel with progress reporting.
  * Run: node examples/08-batch.js
  */
-const { createPdfElix } = require('pdfelix');
+const { createPdfElix } = require('@hamzakhaled/pdfelix');
 const path = require('path');
 
 const template = `

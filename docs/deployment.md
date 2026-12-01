@@ -89,12 +89,12 @@ for (const sig of ['SIGINT', 'SIGTERM']) {
 The full Chrome is too large for most serverless limits. Use `puppeteer-core` with [`@sparticuz/chromium`](https://github.com/Sparticuz/chromium):
 
 ```bash
-npm install pdfelix puppeteer-core @sparticuz/chromium
+npm install @hamzakhaled/pdfelix puppeteer-core @sparticuz/chromium
 ```
 
 ```js
 const chromium = require('@sparticuz/chromium');
-const { createPdfElix } = require('pdfelix');
+const { createPdfElix } = require('@hamzakhaled/pdfelix');
 
 let elix; // reused across warm invocations
 exports.handler = async (event) => {

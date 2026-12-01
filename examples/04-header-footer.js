@@ -3,7 +3,7 @@
  * Tokens: {{page}} {{pages}} {{date}} {{title}} {{url}}
  * Run: node examples/04-header-footer.js
  */
-const { toFile } = require('pdfelix');
+const { toFile } = require('@hamzakhaled/pdfelix');
 const path = require('path');
 
 const longContent = Array.from({ length: 60 }, (_, i) => `<p>Paragraph ${i + 1}. Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>`).join('');

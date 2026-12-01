@@ -5,7 +5,7 @@
  *
  * Express version:
  *   const express = require('express');
- *   const { createPdfElix } = require('pdfelix');
+ *   const { createPdfElix } = require('@hamzakhaled/pdfelix');
  *   const app = express();
  *   const elix = createPdfElix({ maxConcurrency: 4 });
  *   app.get('/invoice/:id', async (req, res, next) => {
@@ -19,7 +19,7 @@
  *   process.on('SIGTERM', () => elix.close());
  */
 const http = require('http');
-const { createPdfElix, escapeHtml } = require('pdfelix');
+const { createPdfElix, escapeHtml } = require('@hamzakhaled/pdfelix');
 
 // ONE instance for the whole server: Chrome starts once and is reused.
 const elix = createPdfElix({

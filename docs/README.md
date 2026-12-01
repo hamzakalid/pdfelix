@@ -3,7 +3,7 @@
 > Turn HTML into beautiful PDFs with Node.js. Simple to start, complete when you need it.
 
 ```js
-const { toFile } = require('pdfelix');
+const { toFile } = require('@hamzakhaled/pdfelix');
 await toFile('<h1>Hello world</h1>', 'hello.pdf', { footer: 'Page {{page}} of {{pages}}' });
 ```
 
@@ -21,7 +21,7 @@ pdfelix renders with **headless Chrome**, so modern CSS (flexbox, grid, web font
 ## Install
 
 ```bash
-npm install pdfelix
+npm install @hamzakhaled/pdfelix
 ```
 
 ## Where next?

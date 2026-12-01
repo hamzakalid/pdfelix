@@ -3,8 +3,8 @@
 pdfelix installs a `pdfelix` command.
 
 ```bash
-npx pdfelix --help                 # without installing globally
-npm install -g pdfelix             # or install globally
+npx @hamzakhaled/pdfelix --help                 # without installing globally
+npm install -g @hamzakhaled/pdfelix             # or install globally
 ```
 
 ## Convert

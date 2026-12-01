@@ -6,10 +6,10 @@
 </p>
 
 <p align="center">
-  <a href="https://www.npmjs.com/package/pdfelix"><img src="https://img.shields.io/npm/v/pdfelix.svg" alt="npm version"></a>
+  <a href="https://www.npmjs.com/package/@hamzakhaled/pdfelix"><img src="https://img.shields.io/npm/v/@hamzakhaled/pdfelix.svg" alt="npm version"></a>
   <a href="https://github.com/hamzakalid/pdfelix/actions"><img src="https://github.com/hamzakalid/pdfelix/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
-  <a href="https://www.npmjs.com/package/pdfelix"><img src="https://img.shields.io/npm/dm/pdfelix.svg" alt="downloads"></a>
-  <a href="./LICENSE"><img src="https://img.shields.io/npm/l/pdfelix.svg" alt="license"></a>
+  <a href="https://www.npmjs.com/package/@hamzakhaled/pdfelix"><img src="https://img.shields.io/npm/dm/@hamzakhaled/pdfelix.svg" alt="downloads"></a>
+  <a href="./LICENSE"><img src="https://img.shields.io/npm/l/@hamzakhaled/pdfelix.svg" alt="license"></a>
 </p>
 
 <p align="center">
@@ -44,7 +44,7 @@ On top of Chrome it adds what you would otherwise build yourself:
 ## Installation
 
 ```bash
-npm install pdfelix
+npm install @hamzakhaled/pdfelix
 ```
 
 > Requires **Node.js 22.12+** (Node 22 or 24 LTS). Puppeteer downloads a compatible Chrome during install.
@@ -53,7 +53,7 @@ npm install pdfelix
 ## Quick start
 
 ```js
-const { htmlToPdf, toFile } = require('pdfelix');
+const { htmlToPdf, toFile } = require('@hamzakhaled/pdfelix');
 
 // 1. Get a Buffer
 const pdf = await htmlToPdf('<h1>Hello world</h1>');
@@ -65,7 +65,7 @@ await toFile('<h1>Hello world</h1>', 'hello.pdf');
 ES modules / TypeScript:
 
 ```ts
-import { htmlToPdf } from 'pdfelix';
+import { htmlToPdf } from '@hamzakhaled/pdfelix';
 const pdf = await htmlToPdf('<h1>Hello</h1>', { format: 'Letter', landscape: true });
 ```
 
@@ -76,7 +76,7 @@ The one-line helpers share one browser, which closes itself after 2 seconds of i
 ### From a URL, a file, or a template
 
 ```js
-const { urlToPdf, fileToPdf, templateToPdf } = require('pdfelix');
+const { urlToPdf, fileToPdf, templateToPdf } = require('@hamzakhaled/pdfelix');
 
 await urlToPdf('https://example.com', { emulateMedia: 'screen' });
 await fileToPdf('./report.html');          // relative CSS/images resolve next to the file
@@ -97,7 +97,7 @@ await toFile(html, 'report.pdf', {
 ### Invoice from a template file + data
 
 ```js
-const { createPdfElix } = require('pdfelix');
+const { createPdfElix } = require('@hamzakhaled/pdfelix');
 const elix = createPdfElix();
 
 await elix.toFile(
@@ -157,10 +157,10 @@ await toFile(arabicHtml, 'report-ar.pdf', {
 ### CLI
 
 ```bash
-npx pdfelix page.html -o page.pdf --format A4 --footer "Page {{page}} of {{pages}}"
-npx pdfelix https://example.com -o site.pdf --media screen
-npx pdfelix invoice.html --data invoice.json -o invoice.pdf --watermark DRAFT
-npx pdfelix merge a.pdf b.pdf -o all.pdf
+npx @hamzakhaled/pdfelix page.html -o page.pdf --format A4 --footer "Page {{page}} of {{pages}}"
+npx @hamzakhaled/pdfelix https://example.com -o site.pdf --media screen
+npx @hamzakhaled/pdfelix invoice.html --data invoice.json -o invoice.pdf --watermark DRAFT
+npx @hamzakhaled/pdfelix merge a.pdf b.pdf -o all.pdf
 ```
 
 ## API at a glance

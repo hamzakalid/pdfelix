@@ -3,7 +3,7 @@
  * Run: node examples/12-advanced.js
  */
 const path = require('path');
-const { createPdfElix, TimeoutError, InputError, OptionsError } = require('pdfelix');
+const { createPdfElix, TimeoutError, InputError, OptionsError } = require('@hamzakhaled/pdfelix');
 
 (async () => {
   const elix = createPdfElix({ maxConcurrency: 2, retries: 1 });

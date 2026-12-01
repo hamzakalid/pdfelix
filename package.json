@@ -1,5 +1,5 @@
 {
-  "name": "pdfelix",
+  "name": "@hamzakhaled/pdfelix",
   "version": "1.0.0",
   "description": "Convert HTML, URLs, files and templates to beautiful PDFs in Node.js - headers, footers, page numbers, watermarks, metadata, merging, batch rendering and a CLI.",
   "keywords": [

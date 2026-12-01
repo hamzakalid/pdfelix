@@ -1,5 +1,5 @@
 // ESM entry point - re-exports the CommonJS build so both
-// `import { htmlToPdf } from 'pdfelix'` and `require('pdfelix')` work.
+// `import { htmlToPdf } from '@hamzakhaled/pdfelix'` and `require('@hamzakhaled/pdfelix')` work.
 import cjs from './index.js';
 
 export const {

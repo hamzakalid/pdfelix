@@ -4,7 +4,7 @@
 
 ```js
 const express = require('express');
-const { createPdfElix, InputError } = require('pdfelix');
+const { createPdfElix, InputError } = require('@hamzakhaled/pdfelix');
 
 const app = express();
 const elix = createPdfElix({ maxConcurrency: 4, defaults: { format: 'A4', offline: true } });
@@ -34,7 +34,7 @@ process.on('SIGTERM', async () => { server.close(); await elix.close(); });
 ```ts
 // pdf.service.ts
 import { Injectable, OnModuleDestroy, OnModuleInit } from '@nestjs/common';
-import { createPdfElix, PdfOptions, PdfInput } from 'pdfelix';
+import { createPdfElix, PdfOptions, PdfInput } from '@hamzakhaled/pdfelix';
 
 @Injectable()
 export class PdfService implements OnModuleInit, OnModuleDestroy {

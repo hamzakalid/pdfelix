@@ -61,7 +61,7 @@ const PDF_OPTION_KEYS = [
  * HTML / URLs / files / templates into PDF documents.
  *
  * @example
- *   const { PdfElix } = require('pdfelix');
+ *   const { PdfElix } = require('@hamzakhaled/pdfelix');
  *   const elix = new PdfElix();
  *   const pdf = await elix.generate('<h1>Hello</h1>');
  *   await elix.close();

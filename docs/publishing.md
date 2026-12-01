@@ -6,7 +6,7 @@ A complete, step-by-step guide to putting **pdfelix** (or your fork of it) on Gi
  your machine ──git push──▶ GitHub repo ──▶ CI (tests on every push / PR)
                                    │
                                    ├──▶ docs.yml    ──▶ GitHub Pages  (https://<user>.github.io/pdfelix)
-                                   └──▶ Release v1.2.0 ──▶ publish.yml ──▶ npm (npm install pdfelix)
+                                   └──▶ Release v1.2.0 ──▶ publish.yml ──▶ npm (npm install @hamzakhaled/pdfelix)
 ```
 
 ## 0. Prerequisites
@@ -26,7 +26,7 @@ A complete, step-by-step guide to putting **pdfelix** (or your fork of it) on Gi
 ### 1.1 Choose a name
 
 ```bash
-npm view pdfelix          # "404 Not Found" means the name is free
+npm view @hamzakhaled/pdfelix          # "404 Not Found" means the name is free
 ```
 
 If the name is taken, either pick another one or use a **scoped** name that is always yours:
@@ -59,11 +59,11 @@ Only `src/`, `bin/`, `types/`, `README.md`, `LICENSE` and `CHANGELOG.md` are pub
 ### 1.4 Try it as a real dependency (optional, recommended)
 
 ```bash
-npm pack                                   # creates pdfelix-1.0.0.tgz
+npm pack                                   # creates hamzakhaled-pdfelix-1.0.0.tgz
 cd ../some-test-project
-npm install ../pdfelix/pdfelix-1.0.0.tgz
-node -e "require('pdfelix').toFile('<h1>ok</h1>','ok.pdf')"
-npx pdfelix --version
+npm install ../pdfelix/hamzakhaled-pdfelix-1.0.0.tgz
+node -e "require('@hamzakhaled/pdfelix').toFile('<h1>ok</h1>','ok.pdf')"
+npx @hamzakhaled/pdfelix --version
 ```
 
 ## 2. Put the code on GitHub
@@ -134,11 +134,11 @@ npm publish --access public
 Check it:
 
 ```bash
-npm view pdfelix
-open https://www.npmjs.com/package/pdfelix
+npm view @hamzakhaled/pdfelix
+open https://www.npmjs.com/package/@hamzakhaled/pdfelix
 ```
 
-Anyone can now run `npm install pdfelix`. 🎉
+Anyone can now run `npm install @hamzakhaled/pdfelix`. 🎉
 
 ## 5. Automate releases with GitHub Actions
 
@@ -155,7 +155,7 @@ Anyone can now run `npm install pdfelix`. 🎉
 ### Option B: npm access token
 
 1. npmjs.com → avatar → **Access Tokens → Generate New Token → Granular Access Token**.
-2. Permissions: **Read and write**, limited to the `pdfelix` package. Set an expiry date.
+2. Permissions: **Read and write**, limited to the `@hamzakhaled/pdfelix` package. Set an expiry date.
 3. GitHub repo → **Settings → Secrets and variables → Actions → New repository secret**:
    name `NPM_TOKEN`, value the token.
 
@@ -189,15 +189,15 @@ gh release create v1.1.0 --generate-notes
 #    (or on GitHub: Releases -> Draft a new release -> choose tag v1.1.0 -> Publish)
 ```
 
-Pre-releases are published under the `next` tag automatically when the release is marked **pre-release**, so `npm install pdfelix` keeps giving users the stable version, while `npm install pdfelix@next` gets the beta.
+Pre-releases are published under the `next` tag automatically when the release is marked **pre-release**, so `npm install @hamzakhaled/pdfelix` keeps giving users the stable version, while `npm install @hamzakhaled/pdfelix@next` gets the beta.
 
 ## 7. After publishing
 
 - **Badges:** the README already has npm version, CI, downloads and license badges. They work once the placeholders are replaced.
-- **Deprecate a bad version:** `npm deprecate pdfelix@1.0.1 "Broken header rendering, use 1.0.2"`
-- **Unpublish:** only possible within 72 hours and with no dependents (`npm unpublish pdfelix@1.0.1`). Prefer `deprecate` plus a new patch.
-- **dist-tags:** `npm dist-tag add pdfelix@2.0.0 latest`
-- **Ownership:** `npm owner add other-user pdfelix`
+- **Deprecate a bad version:** `npm deprecate @hamzakhaled/pdfelix@1.0.1 "Broken header rendering, use 1.0.2"`
+- **Unpublish:** only possible within 72 hours and with no dependents (`npm unpublish @hamzakhaled/pdfelix@1.0.1`). Prefer `deprecate` plus a new patch.
+- **dist-tags:** `npm dist-tag add @hamzakhaled/pdfelix@2.0.0 latest`
+- **Ownership:** `npm owner add other-user @hamzakhaled/pdfelix`
 - **Who uses it:** npm "Dependents" tab, GitHub "Used by".
 
 ## 8. Release checklist

@@ -15,7 +15,7 @@ Every error thrown by pdfelix extends `PdfElixError` and has a stable `code`.
 The original error, when there is one, is available on `err.cause`.
 
 ```js
-const { InputError, TimeoutError, OptionsError, BrowserError } = require('pdfelix');
+const { InputError, TimeoutError, OptionsError, BrowserError } = require('@hamzakhaled/pdfelix');
 
 try {
   await elix.generate(input, options);

@@ -8,7 +8,7 @@ labels: bug
 
 **Minimal code to reproduce**
 ```js
-const { htmlToPdf } = require('pdfelix');
+const { htmlToPdf } = require('@hamzakhaled/pdfelix');
 await htmlToPdf('...', { /* options */ });
 ```
 

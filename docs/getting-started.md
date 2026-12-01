@@ -8,14 +8,14 @@
 ## 1. Install
 
 ```bash
-npm install pdfelix
+npm install @hamzakhaled/pdfelix
 ```
 
 On install, Puppeteer downloads a matching Chrome into `~/.cache/puppeteer`. To use a Chrome you already have instead:
 
 ```bash
 # skip the download
-PUPPETEER_SKIP_DOWNLOAD=1 npm install pdfelix
+PUPPETEER_SKIP_DOWNLOAD=1 npm install @hamzakhaled/pdfelix
 
 # tell pdfelix where Chrome is
 export PDFELIX_CHROME_PATH=/usr/bin/google-chrome
@@ -26,7 +26,7 @@ export PDFELIX_CHROME_PATH=/usr/bin/google-chrome
 Create `hello.js`:
 
 ```js
-const { toFile } = require('pdfelix');
+const { toFile } = require('@hamzakhaled/pdfelix');
 
 (async () => {
   await toFile(
@@ -61,7 +61,7 @@ Every option is documented in the [Options reference](options.md).
 ### A. One-line helpers (scripts, CLIs, small jobs)
 
 ```js
-const { htmlToPdf, urlToPdf, fileToPdf, templateToPdf, toFile, toStream } = require('pdfelix');
+const { htmlToPdf, urlToPdf, fileToPdf, templateToPdf, toFile, toStream } = require('@hamzakhaled/pdfelix');
 ```
 
 These share one browser that **starts on first use and closes itself after 2 s idle**, so scripts exit cleanly with no cleanup code.
@@ -69,7 +69,7 @@ These share one browser that **starts on first use and closes itself after 2 s i
 ### B. A reusable instance (servers, workers, high volume)
 
 ```js
-const { createPdfElix } = require('pdfelix');
+const { createPdfElix } = require('@hamzakhaled/pdfelix');
 
 const elix = createPdfElix({
   maxConcurrency: 4,              // pages rendered at the same time
@@ -87,7 +87,7 @@ An instance keeps Chrome running, so later renders skip the browser startup (usu
 ## 5. ES modules & TypeScript
 
 ```ts
-import { createPdfElix, type PdfOptions } from 'pdfelix';
+import { createPdfElix, type PdfOptions } from '@hamzakhaled/pdfelix';
 
 const options: PdfOptions = { format: 'A4', footer: { right: '{{page}}/{{pages}}' } };
 const elix = createPdfElix({ defaults: options });

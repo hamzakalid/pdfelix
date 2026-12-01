@@ -2,7 +2,7 @@
  * 06 - Text and image watermarks.
  * Run: node examples/06-watermark.js
  */
-const { toFile } = require('pdfelix');
+const { toFile } = require('@hamzakhaled/pdfelix');
 const path = require('path');
 
 const html = `<h1>Contract</h1>${'<p>Terms and conditions apply. '.repeat(200)}</p>`;
