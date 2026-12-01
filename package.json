@@ -1,0 +1,67 @@
+{
+  "name": "pdfelix",
+  "version": "1.0.0",
+  "description": "Convert HTML, URLs, files and templates to beautiful PDFs in Node.js - headers, footers, page numbers, watermarks, metadata, merging, batch rendering and a CLI.",
+  "keywords": [
+    "pdf",
+    "html-to-pdf",
+    "html2pdf",
+    "pdf-generator",
+    "puppeteer",
+    "chrome",
+    "invoice",
+    "report",
+    "template",
+    "watermark",
+    "cli"
+  ],
+  "homepage": "https://hamzakalid.github.io/pdfelix/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/hamzakalid/pdfelix.git"
+  },
+  "bugs": {
+    "url": "https://github.com/hamzakalid/pdfelix/issues"
+  },
+  "license": "MIT",
+  "author": "Hamza Salman",
+  "main": "src/index.js",
+  "module": "src/index.mjs",
+  "types": "types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./types/index.d.ts",
+      "import": "./src/index.mjs",
+      "require": "./src/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "bin": {
+    "pdfelix": "bin/pdfelix.js"
+  },
+  "files": [
+    "src",
+    "bin",
+    "types",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md"
+  ],
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "test": "node --test",
+    "test:unit": "node --test test/template.test.js test/options.test.js test/headerFooter.test.js",
+    "examples": "node examples/run-all.js",
+    "docs:serve": "npx docsify-cli serve docs",
+    "prepublishOnly": "npm test"
+  },
+  "dependencies": {
+    "pdf-lib": "^1.17.1",
+    "puppeteer": "^25.19.0"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

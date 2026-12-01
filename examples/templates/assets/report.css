@@ -1,0 +1,10 @@
+@page { size: A4; }
+body { font-family: Georgia, "Times New Roman", serif; color: #1f2937; line-height: 1.6; }
+h1 { color: #1e3a8a; border-bottom: 3px solid #1e3a8a; padding-bottom: 6px; }
+h2 { color: #1e40af; margin-top: 28px; page-break-after: avoid; }
+.chapter { page-break-before: always; }
+.note { background: #eff6ff; border-left: 4px solid #2563eb; padding: 10px 14px; }
+table { width: 100%; border-collapse: collapse; }
+th, td { border: 1px solid #cbd5e1; padding: 6px 10px; text-align: left; }
+thead { display: table-header-group; } /* repeat table header on every page */
+tr { page-break-inside: avoid; }

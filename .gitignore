@@ -1,0 +1,8 @@
+node_modules/
+examples/output/*
+!examples/output/.gitkeep
+*.tgz
+.DS_Store
+.cache/
+coverage/
+.env
